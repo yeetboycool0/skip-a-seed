@@ -18,7 +18,7 @@ jobs:
       name: github-pages
       url: ${{ steps.put.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: node update.mjs
         env:
           ROBLOX_KEY: ${{ secrets.ROBLOX_KEY }}
@@ -30,9 +30,11 @@ jobs:
           git diff --cached --quiet || (git commit -m "New numbers" && git push)
       # pushes made by the job itself do not refresh the website, so the job puts it online itself
       - if: always()
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: .
       - if: always()
+        run: sleep 5
+      - if: always()
         id: put
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
